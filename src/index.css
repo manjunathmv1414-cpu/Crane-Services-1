@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-pure-black: #000000;
+  --color-pure-white: #FFFFFF;
+  --color-deep-olive: #202E07;
+  --color-pale-lime: #D6F1A7;
+  --color-graphite: #404040;
+  --color-soft-white: #F8F9F6;
+  --color-light-grey: #E9EBE5;
+  --color-dark-charcoal: #191919;
+  --color-pale-olive: #EDF3E4;
+  --color-medium-grey: #A6A9A1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D6F1A7;
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural engineering grid patterns */
+.bg-eng-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(214, 241, 167, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 241, 167, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-eng-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(32, 46, 7, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 46, 7, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-eng-grid-olive {
+  background-image:
+    linear-gradient(to right, rgba(214, 241, 167, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 241, 167, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Monochrome editorial photography filter enforcing high-contrast architectural B&W */
+.photo-monochrome {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+/* Precision engineering animations respecting reduced motion */
+@keyframes cableDrop {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plumbSway {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-cable-draw {
+  stroke-dasharray: 240;
+  animation: cableDrop 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.4s linear infinite;
+}
+
+.animate-plumb {
+  animation: plumbSway 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cable-draw,
+  .animate-dash-flow,
+  .animate-plumb {
+    animation: none !important;
+  }
+}
+
+/* Horizontal gallery scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kronvex Crane Rental & Heavy Lifting",
+  "description": "Architectural industrial crane rental and heavy lifting solutions for construction, infrastructure, industrial machinery movement, and factory material handling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
